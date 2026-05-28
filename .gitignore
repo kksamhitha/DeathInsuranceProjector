@@ -1,0 +1,69 @@
+# Build Folders
+bin/
+obj/
+
+# Visual Studio files
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Rider files
+.idea/
+*.sln.iml
+
+# Build results
+*.dll
+*.exe
+*.app
+*.cache
+*.pdb
+*.mdb
+*.log
+*.vsix
+
+# NuGet
+*.nupkg
+*.snupkg
+*.nuspec
+project.lock.json
+project.assets.json
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# User-specific files
+*.dotCover
+*.coverage
+*.coveragexml
+*_ReSharper*/
+_ReSharper*/
+*.ReSharper*
+
+# Visual Studio Code
+.vscode/
+.history/
+
+# Published output
+publish/
+wwwroot/dist/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IIS Express
+/.vs/
+
+# Local app settings
+appsettings.Development.json
+appsettings.local.json
+
+# Rider
+.idea/
+
+# JetBrains Rider local settings
+.idea/
+*.sublime-workspace
+*.sublime-project

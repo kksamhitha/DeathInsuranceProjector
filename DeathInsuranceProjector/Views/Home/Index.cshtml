@@ -1,0 +1,73 @@
+﻿@model DeathInsuranceProjector.Models.MemberModel
+
+@{
+    ViewData["Title"] = "Premium Calculator";
+}
+<h2 class="mb-4">Monthly Premium Calculator</h2>
+
+<form method="post">
+
+    <div class="mb-3">
+        <label>Name <span class="text-danger">*</span></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Age Next Birthday <span class="text-danger">*</span></label>
+        <input asp-for="AgeNextBirthday" class="form-control" />
+        <span asp-validation-for="AgeNextBirthday" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Date Of Birth <span class="text-danger">*</span></label>
+        <input asp-for="DateOfBirth" type="date" class="form-control" />
+        <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Occupation <span class="text-danger">*</span></label>
+
+        <select asp-for="Occupation"
+                asp-items="ViewBag.Occupations"
+                class="form-control">
+
+            <option value="">-- Select Occupation --</option>
+
+        </select>
+
+        <span asp-validation-for="Occupation" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Death Sum Insured <span class="text-danger">*</span></label>
+        <input asp-for="DeathSumInsured" class="form-control" />
+        <span asp-validation-for="DeathSumInsured" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Calculate Premium
+    </button>
+
+</form>
+
+@if (Model.MonthlyPremium > 0)
+{
+    <div class="alert alert-success mt-4">
+        <h4>
+            Monthly Premium :
+            <strong>@Model.MonthlyPremium</strong>
+        </h4>
+    </div>
+}
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger mt-4">
+        @ViewBag.Error
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
